@@ -180,8 +180,8 @@ func main() {
 			"year":  bson.M{"$year": "$order_date"},
 			"month": bson.M{"$month": "$order_date"},
 		}, bson.M{
-			"count":  bson.M{"$sum": 1},
-			"total":  bson.M{"$sum": "$total"},
+			"count": bson.M{"$sum": 1},
+			"total": bson.M{"$sum": "$total"},
 		}).
 		Sort(bson.D{
 			{Key: "_id.year", Value: -1},

@@ -13,18 +13,18 @@ import (
 
 // Article represents a blog article
 type Article struct {
-	ID          primitive.ObjectID `bson:"_id,omitempty"`
-	Title       string             `bson:"title"`
-	Content     string             `bson:"content"`
-	Author      string             `bson:"author"`
-	Views       int                `bson:"views"`
-	Likes       int                `bson:"likes"`
-	Tags        []string           `bson:"tags"`
-	Comments    []string           `bson:"comments"`
-	Published   bool               `bson:"published"`
-	CreatedAt   time.Time          `bson:"created_at"`
-	UpdatedAt   time.Time          `bson:"updated_at"`
-	LastViewAt  time.Time          `bson:"last_view_at,omitempty"`
+	ID         primitive.ObjectID `bson:"_id,omitempty"`
+	Title      string             `bson:"title"`
+	Content    string             `bson:"content"`
+	Author     string             `bson:"author"`
+	Views      int                `bson:"views"`
+	Likes      int                `bson:"likes"`
+	Tags       []string           `bson:"tags"`
+	Comments   []string           `bson:"comments"`
+	Published  bool               `bson:"published"`
+	CreatedAt  time.Time          `bson:"created_at"`
+	UpdatedAt  time.Time          `bson:"updated_at"`
+	LastViewAt time.Time          `bson:"last_view_at,omitempty"`
 }
 
 func main() {
@@ -50,16 +50,16 @@ func main() {
 	// Clean and create sample article
 	_ = articleRepo.Drop(ctx)
 	article := Article{
-		Title:      "Getting Started with Go",
-		Content:    "Go is a great programming language...",
-		Author:     "John Doe",
-		Views:      100,
-		Likes:      5,
-		Tags:       []string{"go", "programming"},
-		Comments:   []string{"Great article!"},
-		Published:  true,
-		CreatedAt:  time.Now(),
-		UpdatedAt:  time.Now(),
+		Title:     "Getting Started with Go",
+		Content:   "Go is a great programming language...",
+		Author:    "John Doe",
+		Views:     100,
+		Likes:     5,
+		Tags:      []string{"go", "programming"},
+		Comments:  []string{"Great article!"},
+		Published: true,
+		CreatedAt: time.Now(),
+		UpdatedAt: time.Now(),
 	}
 	articleID, _ := articleRepo.Create(ctx, article)
 
