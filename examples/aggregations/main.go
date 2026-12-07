@@ -65,7 +65,7 @@ func main() {
 		{CustomerID: "C002", Product: "Laptop", Quantity: 1, Price: 1200, Total: 1200, Status: "pending", OrderDate: time.Now()},
 		{CustomerID: "C004", Product: "Mouse", Quantity: 5, Price: 25, Total: 125, Status: "completed", OrderDate: time.Now().AddDate(0, -1, -10)},
 		{CustomerID: "C003", Product: "Keyboard", Quantity: 2, Price: 80, Total: 160, Status: "completed", OrderDate: time.Now().AddDate(0, -2, -5)},
-		{CustomerID: "C001", Product: "Monitor", Quantity: 1, Price: 300, Total: 300, Status: "cancelled", OrderDate: time.Now().AddDate(0, -3, 0)},
+		{CustomerID: "C001", Product: "Monitor", Quantity: 1, Price: 300, Total: 300, Status: "canceled", OrderDate: time.Now().AddDate(0, -3, 0)},
 	}
 	_, _ = orderRepo.CreateMany(ctx, orders)
 

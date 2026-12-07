@@ -93,7 +93,7 @@ func (c *Client) find(ctx context.Context, collection string, filter any, result
 	if err != nil {
 		return newOperationError("find", err)
 	}
-	defer func() { _ = cursor.Close(ctx) }()
+	defer func() { _ = cursor.Close(ctx) }() //nolint:errcheck // the results are already decoded; closing the cursor is best-effort
 
 	if err := cursor.All(ctx, results); err != nil {
 		return newOperationError("find decode", err)
@@ -222,7 +222,7 @@ func (c *Client) aggregate(ctx context.Context, collection string, pipeline any,
 	if err != nil {
 		return newOperationError("aggregate", err)
 	}
-	defer func() { _ = cursor.Close(ctx) }()
+	defer func() { _ = cursor.Close(ctx) }() //nolint:errcheck // the results are already decoded; closing the cursor is best-effort
 
 	if err := cursor.All(ctx, results); err != nil {
 		return newOperationError("aggregate decode", err)
