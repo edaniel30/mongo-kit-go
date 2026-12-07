@@ -11,6 +11,22 @@ env:
   GOLANGCI_LINT_VERSION: "v2.15.0"
 
 jobs:
+  commits:
+    name: Conventional commits
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the PR's commits, not only the merge ref
+
+      # Every commit of the PR reaches main (PRs are merged with a merge
+      # commit), and semantic-release computes the version from their messages
+      - name: Check commit messages
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: scripts/conventional-commit.sh --range "$BASE_SHA" "$HEAD_SHA"
+
   lint:
     name: Lint
     runs-on: ubuntu-latest
