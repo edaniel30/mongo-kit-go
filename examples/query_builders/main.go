@@ -12,15 +12,15 @@ import (
 
 // Product represents a product document
 type Product struct {
-	ID          primitive.ObjectID `bson:"_id,omitempty"`
-	Name        string             `bson:"name"`
-	Category    string             `bson:"category"`
-	Price       float64            `bson:"price"`
-	Stock       int                `bson:"stock"`
-	Tags        []string           `bson:"tags"`
-	Active      bool               `bson:"active"`
-	CreatedAt   time.Time          `bson:"created_at"`
-	UpdatedAt   time.Time          `bson:"updated_at"`
+	ID        primitive.ObjectID `bson:"_id,omitempty"`
+	Name      string             `bson:"name"`
+	Category  string             `bson:"category"`
+	Price     float64            `bson:"price"`
+	Stock     int                `bson:"stock"`
+	Tags      []string           `bson:"tags"`
+	Active    bool               `bson:"active"`
+	CreatedAt time.Time          `bson:"created_at"`
+	UpdatedAt time.Time          `bson:"updated_at"`
 }
 
 func main() {
