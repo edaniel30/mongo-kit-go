@@ -101,7 +101,7 @@ func New(cfg Config, opts ...Option) (*Client, error) {
 
 	if err := mongoClient.Ping(ctx, nil); err != nil {
 		if disconnectErr := mongoClient.Disconnect(context.Background()); disconnectErr != nil {
-			return nil, newConnectionError(fmt.Errorf("ping failed: %w, disconnect also failed: %w", err, disconnectErr))
+			return nil, newConnectionError(fmt.Errorf("ping failed: %w, disconnect also failed: %w", err, disconnectErr)) //nolint:errorlint // both wrapped on purpose, so errors.Is matches either
 		}
 		return nil, newConnectionError(err)
 	}
@@ -119,7 +119,7 @@ func New(cfg Config, opts ...Option) (*Client, error) {
 		defer cancel()
 
 		if err := client.verifyEncryptionKey(ctx); err != nil {
-			_ = mongoClient.Disconnect(context.Background())
+			_ = mongoClient.Disconnect(context.Background()) //nolint:errcheck // cleanup after a failed check; the key error is the one returned
 			return nil, err
 		}
 	}

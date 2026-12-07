@@ -70,7 +70,7 @@ func (f *fieldCipher) encrypt(plaintext string) (string, error) {
 func (f *fieldCipher) decrypt(encoded string) (string, error) {
 	data, err := base64.StdEncoding.DecodeString(encoded)
 	if err != nil {
-		return "", fmt.Errorf("%w: not base64: %w", ErrDecryptionFailed, err)
+		return "", fmt.Errorf("%w: not base64: %w", ErrDecryptionFailed, err) //nolint:errorlint // both wrapped on purpose, so errors.Is matches ErrDecryptionFailed and the cause
 	}
 
 	nonceSize := f.gcm.NonceSize()
@@ -80,7 +80,7 @@ func (f *fieldCipher) decrypt(encoded string) (string, error) {
 
 	plaintext, err := f.gcm.Open(nil, data[:nonceSize], data[nonceSize:], nil)
 	if err != nil {
-		return "", fmt.Errorf("%w: %w", ErrDecryptionFailed, err)
+		return "", fmt.Errorf("%w: %w", ErrDecryptionFailed, err) //nolint:errorlint // both wrapped on purpose, so errors.Is matches ErrDecryptionFailed and the cause
 	}
 
 	return string(plaintext), nil

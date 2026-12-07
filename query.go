@@ -81,8 +81,8 @@ func (qb *QueryBuilder) Exists(key string, exists bool) *QueryBuilder {
 }
 
 // Regex adds a regex filter.
-func (qb *QueryBuilder) Regex(key string, pattern string, options string) *QueryBuilder {
-	return qb.Filter(key, bson.M{"$regex": pattern, "$options": options})
+func (qb *QueryBuilder) Regex(key string, pattern string, flags string) *QueryBuilder {
+	return qb.Filter(key, bson.M{"$regex": pattern, "$options": flags})
 }
 
 // And adds an and condition.
